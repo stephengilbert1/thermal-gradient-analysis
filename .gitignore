@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+
+# Byte-compiled / cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+/data/**
+!/data/raw/
+!/data/processed/
+!/data/**/.gitkeep
+
+# Exports 
+exports/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Environment
+.env
