@@ -15,7 +15,8 @@ __pycache__/
 !/data/**/.gitkeep
 
 # Exports 
-exports/
+exports/figures/*
+!exports/figures/vertical_temperature_profile.png
 
 # OS / editor cruft
 .DS_Store

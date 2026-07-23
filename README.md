@@ -2,6 +2,13 @@
 
 Project C25-01: characterizing how oil temperature varies from bottom to top in oil-filled transformers using thermistor data collected in Newfoundland between January and June 2026. Originally scoped to inform RTD count and orientation decisions for a Retrofit Overhead Transformer Sensor (ROHTS) using data collected from Oil Level Sensors installed in pad mount transformers.
 
+## Interactive Viewer
+
+GitHub renders the notebooks with static plot images. For interactive Plotly
+figures (hover, zoom, legend toggling), open them in nbviewer:
+
+- [01 — Vertical Temperature Gradient Analysis](https://nbviewer.org/github/stephengilbert1/thermal-gradient-analysis/blob/main/notebooks/01_vertical_temp_gradient_analysis.ipynb)
+
 ## Background
 
 Convective circulation in oil-filled transformers is what keeps the transformer windings cool. Warmer oil rises. Cooler oil sinks. This produces a vertical temperature gradient from bottom to top. This project set out to characterize that gradient using thermistor data from four transformers. It then went further to explore what might be driving measurement differences between sensors.
@@ -15,6 +22,10 @@ Measurement differences between the topmost submerged thermistor and the others 
 ## Data
 
 Four transformers (0002180, 0002181, 0002184, 0002190), Jan-Jun 2026. Each has 16 thermistors, TX_00 at the bottom to TX_15 at the top, spaced 0.25" apart, logged as JSON. Ambient and thermowell reference readings come separately from SignalPort modules as CSV. This meant dealing with Newfoundland's NST/NDT labeling across the March DST change. Everything gets resampled to 15 minute intervals and merged per transformer for analysis.
+
+<p align="center">
+  <img src="references/thermistor_array.png" width="400" alt="Thermistor string layout: TX_00 at the bottom of the oil volume through TX_08 near the top, with TX_09–TX_15 in the airspace above">
+</p>
 
 Raw data is excluded from this repository due to confidentiality. Notebook outputs are committed as-run so all figures and interpretation render directly on GitHub without needing to execute the code.
 
@@ -31,6 +42,11 @@ Raw data is excluded from this repository due to confidentiality. Notebook outpu
 1. Ingest. JSON and CSV sources parsed independently into tidy per-reading DataFrames
 2. Data quality. Coverage, gaps, and missing values checked per transformer rather than assumed clean
 3. Scope the analysis. Plotting the mean profile shows a steady rise from TX_00 to TX_08, then a flattening from TX_09 up. This is consistent with those upper sensors sitting above the oil rather than in it. Everything from here on uses TX_00-TX_08 only
+
+<p align="center">
+  <img src="exports/figures/vertical_temperature_profile.png" width="700" alt="Mean temperature profiles for all four transformers, TX_00 through TX_08">
+</p>
+
 4. Characterize the gradient. Magnitude and consistency of the bottom-to-top increase across all four transformers
 5. Export. Merged, corrected, resampled data saved to parquet for the next notebook
 
