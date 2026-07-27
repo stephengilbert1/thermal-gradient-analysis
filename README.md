@@ -1,6 +1,6 @@
 # Vertical Temperature Gradient Analysis of Oil-Filled Transformers
 
-Project C25-01: characterizing how oil temperature varies from bottom to top in oil-filled transformers using thermistor data collected in Newfoundland between January and June 2026. Originally scoped to inform RTD count and orientation decisions for a Retrofit Overhead Transformer Sensor (ROHTS) using data collected from Oil Level Sensors installed in pad mount transformers.
+Characterizing how oil temperature varies from bottom to top in oil-filled transformers using thermistor data collected at a Canadian utility between January and June 2026.
 
 ## Interactive Viewer
 
@@ -21,7 +21,7 @@ Measurement differences between the topmost submerged thermistor and the others 
 
 ## Data
 
-Four transformers (0002180, 0002181, 0002184, 0002190), Jan-Jun 2026. Each has 16 thermistors, TX_00 at the bottom to TX_15 at the top, spaced 0.25" apart, logged as JSON. Ambient and thermowell reference readings come separately from SignalPort modules as CSV. This meant dealing with Newfoundland's NST/NDT labeling across the March DST change. Everything gets resampled to 15 minute intervals and merged per transformer for analysis.
+Four transformers (0002180, 0002181, 0002184, 0002190), Jan-Jun 2026. Each has 16 thermistors, TX_00 at the bottom to TX_15 at the top, spaced 0.25" apart, logged as JSON. Ambient and thermowell reference readings come separately as CSV. This meant dealing with Newfoundland's NST/NDT labeling across the March DST change. Everything gets resampled to 15 minute intervals and merged per transformer for analysis.
 
 <p align="center">
   <img src="references/thermistor_array.png" width="400" alt="Thermistor string layout: TX_00 at the bottom of the oil volume through TX_08 near the top, with TX_09–TX_15 in the airspace above">
